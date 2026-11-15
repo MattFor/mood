@@ -4,7 +4,8 @@
 [![Release](https://img.shields.io/github/v/release/MattFor/mood)](https://github.com/MattFor/mood/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Log mood scores and review them in the terminal or as a chart.  
+Log mood scores and review them in the terminal or as a chart.
+
 Originally built to keep track of my own emotional state. I hope you find it just as useful!
 
 ## Features
@@ -54,7 +55,7 @@ mood doctor              # data directory, log count, matplotlib
 
 `mood help` shows every command, time range and key.
 
-## Data format
+### Data format
 
 Logs live in the first of:
 
