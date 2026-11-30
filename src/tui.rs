@@ -543,7 +543,8 @@ fn draw_logs(buf: &mut ratatui::buffer::Buffer, area: Rect, ui: &Ui, view: &View
 		.iter()
 		.map(|entry| entry.host.as_str())
 		.collect::<std::collections::HashSet<_>>()
-		.len() > 1;
+		.len()
+		> 1;
 	let mut items = ordered(&view.logs, ui.order);
 	let rows = area.height as usize;
 	let max_scroll = items.len().saturating_sub(rows);
