@@ -24,5 +24,5 @@ Try changes with `MOOD_DIR` pointing at a scratch directory, never at real logs.
 ## Releasing
 
 Write the changes under `## [Unreleased]` in `CHANGELOG.md`, bump `version` in `Cargo.toml`, rename the heading to
-`## [X.Y.Z] - HH:MM CEST DD-MM-YYYY`, commit `Release vX.Y.Z` and push a `vX.Y.Z` tag. The release workflow builds the
+`## [X.Y.Z] - HH:MM CEST DD-MM-YYYY`, commit `Mood Tracker vX.Y.Z` and push a `vX.Y.Z` tag. The release workflow builds the
 binaries and publishes them.
