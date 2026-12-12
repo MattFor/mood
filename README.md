@@ -6,6 +6,8 @@
 
 Log mood scores and review them in the terminal or as a chart.
 
+![The mood stats view of this month in sample logs: a line chart over a timeline, with the latest logs below](docs/images/stats-month.png)
+
 Originally built to keep track of my own emotional state. I hope you find it just as useful!
 
 ## Features
