@@ -74,7 +74,7 @@ pub fn parse_line(line: &str) -> Result<Option<Entry>, String> {
 		t: raw.t,
 		mood: raw.mood,
 		reasons: split_reasons(&reasons.join(",")),
-		host: raw.host,
+		host: raw.host.chars().filter(|c| !c.is_control()).collect(),
 	}))
 }
 
@@ -88,6 +88,8 @@ pub fn split_reasons(text: &str) -> Vec<String> {
 			.join(" ")
 			.to_lowercase()
 			.chars()
+			// a synced log can hold terminal escapes
+			.filter(|c| !c.is_control())
 			.take(80)
 			.collect();
 		if !reason.is_empty() && !reasons.contains(&reason) {
@@ -151,6 +153,14 @@ mod tests {
 			.unwrap();
 		assert_eq!(back.reasons, ["work", "bad sleep"]);
 		assert_eq!(split_reasons(" Gym, gym ,, "), ["gym"]);
+	}
+
+	#[test]
+	fn drops_terminal_escapes() {
+		let line = r#"{"t":"2026-10-20T09:00:00+02:00","mood":4,"reasons":["work\u001b]52;c;x\u0007","\u009b"],"host":"z\u001b[2K"}"#;
+		let back = parse_line(line).unwrap().unwrap();
+		assert_eq!(back.reasons, ["work]52;c;x"]);
+		assert_eq!(back.host, "z[2K");
 	}
 
 	#[test]

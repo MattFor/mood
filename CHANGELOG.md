@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Control characters in a log line no longer reach the terminal.
+
 ## [1.0.0] - 08:53 CEST 30-10-2026
 
 First release.
