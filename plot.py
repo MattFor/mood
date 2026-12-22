@@ -43,9 +43,16 @@ def main():
 		apply_y(ax, spec)
 		if not any_point(spec.get("series", [])):
 			ax.text(0.5, 0.5, "no logs in this range", transform=ax.transAxes, ha="center", va="center", color="#666")
-	ax.set_title(spec.get("title", "Mood"), loc="left", fontsize=13, fontweight="bold", pad=14)
-	ax.text(
-		0.0, 1.01, spec.get("subtitle", ""), transform=ax.transAxes, ha="left", va="bottom", fontsize=8.5, color="#444"
+	ax.set_title(spec.get("title", "Mood"), loc="left", fontsize=13, fontweight="bold", pad=20)
+	# Offset in points: a share of the axes height would run into the title on a tall chart.
+	ax.annotate(
+		spec.get("subtitle", ""),
+		(0, 1),
+		(0, 5),
+		xycoords="axes fraction",
+		textcoords="offset points",
+		fontsize=8.5,
+		color="#444",
 	)
 	fig.savefig(out, dpi=140, facecolor="white")
 	plt.close(fig)

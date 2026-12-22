@@ -5,6 +5,7 @@
 ### Fixed
 
 - Control characters in a log line no longer reach the terminal.
+- The summary line of a `mood graph` chart no longer runs into its title.
 
 ## [1.0.0] - 08:53 CEST 30-10-2026
 
