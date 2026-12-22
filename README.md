@@ -6,7 +6,7 @@
 
 Log mood scores and review them in the terminal or as a chart.
 
-![The mood stats view of this month in sample logs: a line chart over a timeline, with the latest logs below](docs/images/stats-month.png)
+![mood on invented logs: two moods logged with reasons and each reason against the average, a heatmap PNG from mood graph, and two views of mood stats, a line over 14 days and bars by week](docs/images/showcase.png)
 
 Originally built to keep track of my own emotional state. I hope you find it just as useful!
 
